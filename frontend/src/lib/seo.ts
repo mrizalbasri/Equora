@@ -26,7 +26,7 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
     ogType: 'website',
   },
   '/methodology': {
-    title: 'Metodologi — Equora',
+    title: 'Metodologi · Equora',
     description:
       'Penjelasan metode skor prioritas MCDA, optimasi alokasi CP-SAT, penanganan data hilang, asumsi, dan batas interpretasi Equora.',
     ogType: 'article',

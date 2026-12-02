@@ -352,7 +352,7 @@
             <p>
               Biaya per paket adalah <strong>asumsi yang Anda tentukan sendiri</strong>,
               bukan referensi anggaran resmi. Nilai awal Rp10 juta hanyalah contoh
-              ilustrasi untuk demo — ganti sesuai konteks daerah Anda dan hasil
+              ilustrasi untuk demo. Ganti sesuai konteks daerah Anda dan hasil
               simulasi akan menyesuaikan. Lihat <a href="/methodology">Metodologi</a>
               untuk batas penggunaan.
             </p>
@@ -487,7 +487,7 @@
         {/if}
       </div>
       <p class="weight-total" class:invalid={total !== 100} aria-live="polite">
-        Total bobot: <strong>{total}%</strong> {total !== 100 ? '— harus tepat 100%' : '✓ valid'}
+        Total bobot: <strong>{total}%</strong> {total !== 100 ? '(harus tepat 100%)' : '✓ valid'}
       </p>
     </section>
 

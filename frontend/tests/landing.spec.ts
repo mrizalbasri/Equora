@@ -26,6 +26,17 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(page.getByText('78.4%', { exact: true })).toHaveCount(0);
     await expect(page.getByText('94.8%', { exact: true })).toHaveCount(0);
 
+    const showcaseTabs = page.getByRole('tablist', { name: 'Eksplorasi fitur utama Equora' });
+    await showcaseTabs.getByRole('tab', { name: 'Studio Simulasi CP-SAT' }).click();
+    await expect(page.locator('#panel-showcase').getByRole('link', { name: 'Coba Studio Simulasi' })).toHaveAttribute('href', '/studio');
+    await showcaseTabs.getByRole('tab', { name: 'Peta GIS 38 Provinsi' }).click();
+    await expect(page.locator('#panel-showcase').getByRole('link', { name: 'Buka Peta GIS Explorer' })).toHaveAttribute('href', '/explore');
+
+    await page.locator('#hero-province').selectOption('95');
+    await page.locator('.quick-jump-button').click();
+    await expect(page).toHaveURL(/\/daerah\?province=95/);
+    await page.goto('/');
+
     for (const [name, destination] of [
       ['Lihat kondisi daerah', '/daerah'],
       ['Atur simulasi', '/studio'],

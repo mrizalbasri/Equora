@@ -34,7 +34,7 @@ test('catalog exposes API source and unknown source errors', async ({ page }) =>
 
 test('methodology page exposes documented sections and anchors', async ({ page }) => {
   await page.goto('/methodology');
-  await expect(page).toHaveTitle('Metodologi — Equora');
+  await expect(page).toHaveTitle('Metodologi · Equora');
   await expect(page.getByRole('heading', { name: 'Bagaimana Equora menjelaskan prioritas dan skenario.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Skor prioritas' })).toHaveAttribute('href', '#priority');
   await expect(page.getByRole('heading', { name: 'Missing tidak diam-diam diubah menjadi nol.' })).toBeVisible();
