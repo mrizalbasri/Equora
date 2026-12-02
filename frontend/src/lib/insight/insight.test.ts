@@ -172,7 +172,7 @@ describe('compareSummary', () => {
   it('describes totals, concentration, and budget direction', () => {
     const sentences = compareSummary(base, names);
     expect(sentences[0]).toBe(
-      'Skenario pembanding mengalokasikan 130 paket — lebih banyak 30 paket dibanding Skenario awal (100 paket).',
+      'Skenario pembanding mengalokasikan 130 paket, lebih banyak 30 paket dibanding Skenario awal (100 paket).',
     );
     expect(sentences[1]).toBe('Perubahan paling terkonsentrasi di Aceh (+40 paket) dan Jawa Barat (-10 paket).');
     expect(sentences[2]).toContain('naik');

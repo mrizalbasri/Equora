@@ -55,7 +55,7 @@
 </script>
 
 <svelte:head>
-  <title>Metodologi — Equora</title>
+  <title>Metodologi · Equora</title>
   <meta
     name="description"
     content="Penjelasan metode, asumsi, dan batas interpretasi Equora."

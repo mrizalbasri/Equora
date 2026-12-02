@@ -186,11 +186,11 @@ export function compareSummary(
   const diff = rightTotal - leftTotal;
   if (diff === 0) {
     sentences.push(
-      `${rightLabel} mengalokasikan ${formatInt(rightTotal)} paket — jumlah yang sama dengan ${leftLabel}.`,
+      `${rightLabel} mengalokasikan ${formatInt(rightTotal)} paket, jumlah yang sama dengan ${leftLabel}.`,
     );
   } else {
     sentences.push(
-      `${rightLabel} mengalokasikan ${formatInt(rightTotal)} paket — ${
+      `${rightLabel} mengalokasikan ${formatInt(rightTotal)} paket, ${
         diff > 0 ? 'lebih banyak' : 'lebih sedikit'
       } ${formatInt(Math.abs(diff))} paket dibanding ${leftLabel} (${formatInt(leftTotal)} paket).`,
     );
@@ -227,7 +227,7 @@ export function compareSummary(
   }
   if (!input.objective_comparable) {
     sentences.push(
-      'Kedua skenario memakai bobot atau lingkup wilayah yang berbeda, sehingga skor prioritasnya tidak diperbandingkan — bandingkan hanya perubahan jumlah paket.',
+      'Kedua skenario memakai bobot atau lingkup wilayah yang berbeda, sehingga skor prioritasnya tidak diperbandingkan. Bandingkan hanya perubahan jumlah paket.',
     );
   }
   return sentences;
