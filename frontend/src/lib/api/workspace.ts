@@ -28,6 +28,8 @@ export type PublicNavLink = {
 };
 
 export const publicNavLinks: PublicNavLink[] = [
+  { label: 'Daerah Saya', href: '/daerah' },
+  { label: 'Studio Simulasi', href: '/studio' },
   { label: 'Cara Kerja', href: '/methodology' },
   { label: 'Tentang', href: '/about' },
 ];
