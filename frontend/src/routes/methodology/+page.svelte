@@ -71,7 +71,7 @@
       <p class="eyebrow" data-motion="down">Panduan membaca data dan simulasi</p>
       <h1 data-motion="blur">Bagaimana Equora menjelaskan prioritas dan skenario.</h1>
       <p class="intro" data-motion="fade" data-motion-delay="60">
-        Halaman ini menjelaskan perhitungan pada snapshot review lokal. Skor dan status model membantu
+        Halaman ini menjelaskan perhitungan pada snapshot data 2025/2026. Skor dan status model membantu
         membandingkan asumsi; hasilnya belum membuktikan dampak nyata atau kelayakan kebijakan.
       </p>
       <div class="version-note" data-motion="down" data-motion-delay="120">
@@ -103,11 +103,11 @@
             <figcaption>Sanitasi, air, internet, dan komputer menjadi konteks indikator yang dibaca bersama. Ilustrasi fasilitas, bukan dokumentasi sekolah tertentu.</figcaption>
           </figure>
           <div class="callout" data-motion="right">
-            <strong>Snapshot review lokal · 2025/2026</strong>
+            <strong>Snapshot data · 2025/2026</strong>
             <p>
               Sepuluh workbook pengguna, 38 provinsi, enam jenjang dan kolom Total telah diproses.
               Hash, skala dan koordinat sel sumber tersedia pada katalog. Tanggal unduh pengguna
-              serta lisensi redistribusi belum diverifikasi; ini belum release publik.
+              serta lisensi redistribusi belum diverifikasi.
             </p>
             <a href="https://data.kemendikdasmen.go.id/" target="_blank" rel="noreferrer">Buka portal sumber pendidikan ↗</a>
           </div>

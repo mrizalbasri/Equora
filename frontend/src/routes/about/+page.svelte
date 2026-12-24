@@ -38,7 +38,7 @@
     <ul class="context" aria-label="Cakupan dan status Equora">
       <li data-motion="down"><strong>Tingkat provinsi</strong><span>Data agregat, bukan per sekolah</span></li>
       <li data-motion="down" data-motion-delay="70"><strong>2025/2026</strong><span>Konteks tahun ajaran</span></li>
-      <li data-motion="down" data-motion-delay="140"><strong>Review lokal</strong><span>Data dan fitur masih ditinjau</span></li>
+      <li data-motion="down" data-motion-delay="140"><strong>Akses terbuka</strong><span>Dapat digunakan tanpa login</span></li>
     </ul>
 
     <section class="journey" id="cara-kerja" aria-labelledby="journey-title">
@@ -82,7 +82,7 @@
       <div class="disclosures" data-motion="scale" data-motion-delay="90">
         <details open><summary>Apa yang bisa disimpulkan dari data?</summary><div><p>Persentase akses menunjukkan proporsi sekolah yang memenuhi definisi fasilitas pada sumbernya. Bandingkan indikator, jenjang, dan periode yang sama.</p><p>Data agregat provinsi tidak menggambarkan kondisi setiap sekolah. Nilai yang tidak tersedia ditandai terpisah dan tidak dianggap nol.</p><a href="/datasets">Periksa sumber dan kualitas data <Icon name="arrow" size={16} /></a></div></details>
         <details><summary>Apakah hasil simulasi merupakan keputusan resmi?</summary><div><p>Hasil alokasi bergantung pada data, bobot, dan asumsi yang digunakan. Hasil ini bukan keputusan anggaran resmi, prediksi dampak pendidikan, atau pengganti kajian lapangan.</p><a href="/methodology#limits">Baca batas interpretasi <Icon name="arrow" size={16} /></a></div></details>
-        <details><summary>Sejauh mana Equora dikembangkan?</summary><div><p>Penjelajah data, peta provinsi, katalog dataset, simulasi, serta penyimpanan dan perbandingan skenario tersedia untuk review lokal. Hosting publik belum dipilih dan lisensi redistribusi data masih perlu diverifikasi.</p><p>Equora disiapkan untuk Web In Action, MIA 2026.</p><a href="https://github.com/mrizalbasri/Equora">Lihat kode dan dokumentasi proyek <Icon name="external" size={16} /></a></div></details>
+        <details><summary>Sejauh mana Equora dikembangkan?</summary><div><p>Penjelajah data, peta provinsi, katalog dataset, simulasi, serta penyimpanan dan perbandingan skenario sudah dapat digunakan secara daring. Lisensi redistribusi data masih perlu diverifikasi.</p><p>Equora awalnya dikembangkan untuk Web In Action, MIA 2026.</p><a href="https://github.com/mrizalbasri/Equora">Lihat kode dan dokumentasi proyek <Icon name="external" size={16} /></a></div></details>
       </div>
     </section>
 
