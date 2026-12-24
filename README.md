@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#panduan-review-juri-live-demo">Review Juri</a> ·
+  <a href="#live-demo">Live Demo</a> ·
   <a href="#fitur">Fitur</a> ·
   <a href="#arsitektur--keamanan-admin">Keamanan Admin</a> ·
   <a href="#cicd--deployment-otomatis">CI/CD</a> ·
@@ -38,87 +38,22 @@
 
 Equora adalah aplikasi web untuk mengeksplorasi data fasilitas pendidikan di Indonesia, membandingkan kondisi antardaerah, dan menguji skenario alokasi sumber daya. Pengguna dapat menelusuri sumber indikator, mengubah asumsi simulasi, lalu membandingkan hasilnya.
 
-Proyek ini disiapkan untuk Web In Action (WIA), MIA 2026. Antarmuka menggunakan Bahasa Indonesia, dengan penjelasan untuk publik serta rincian metode, sumber, dan batas data.
+Proyek ini awalnya dikembangkan untuk Web In Action (WIA), MIA 2026. Antarmuka menggunakan Bahasa Indonesia, dengan penjelasan untuk publik serta rincian metode, sumber, dan batas data.
 
 > **Status Deployment:** Layanan Equora beroperasi **penuh secara live** (*production-ready*). Frontend di-deploy pada domain resmi [www.equora.web.id](https://www.equora.web.id) (Vercel Edge Network) dan terhubung langsung ke backend API FastAPI pada **Azure Container Apps** (`equora-api` di `rg-group`) dengan database PostgreSQL terkelola.
 >
-> Seluruh alur publik (Profil Daerah, Explorer GIS, Studio Optimasi CP-SAT, Compare & Ekspor PDF) serta modul administrasi tata kelola data (`/admin`, `/admin/login`) dapat langsung diuji secara daring.
+> Seluruh alur publik (Profil Daerah, Explorer GIS, Studio Optimasi CP-SAT, Compare & Ekspor PDF) dapat langsung dicoba secara daring. Modul administrasi tata kelola data (`/admin`) hanya dapat diakses oleh pengelola.
 
-## Panduan Review Juri (Live Demo)
+## Live Demo
 
-Bagian ini dirancang khusus bagi dewan juri untuk mengevaluasi fungsionalitas, alur administrasi, dan ketahanan sistem secara langsung pada lingkungan *production*.
+Seluruh fitur publik dapat dicoba tanpa login.
 
-### Tautan Akses Langsung Evaluasi
-
-| Komponen | Tautan | Keterangan & Kredensial |
+| Komponen | Tautan | Keterangan |
 | --- | --- | --- |
-| **Aplikasi Frontend (Domain Resmi)** | [www.equora.web.id](https://www.equora.web.id) | Antarmuka pengguna produksi utama (Vercel Edge Network). Akses publik tanpa perlu login. |
-| **Aplikasi Frontend (Mirror)** | [equora-tau.vercel.app](https://equora-tau.vercel.app) | URL deployment sekunder Vercel. |
-| **Backend API Gateway** | [equora-api.bravecliff-18f241ae.japaneast.azurecontainerapps.io](https://equora-api.bravecliff-18f241ae.japaneast.azurecontainerapps.io) | API FastAPI pada Azure Container Apps. |
-| **Dokumentasi Interaktif API** | [equora-api.bravecliff-18f241ae.japaneast.azurecontainerapps.io/docs](https://equora-api.bravecliff-18f241ae.japaneast.azurecontainerapps.io/docs) | Swagger UI / OpenAPI docs interaktif. |
-| **Health & Readiness Check** | [www.equora.web.id/api/v1/health/ready](https://www.equora.web.id/api/v1/health/ready) | Verifikasi konektivitas backend dan PostgreSQL (`200 OK`). |
-| **Endpoint Geometri Publik** | [www.equora.web.id/api/v1/geometry](https://www.equora.web.id/api/v1/geometry) | Data batas wilayah provinsi untuk visualisasi GIS (`200 OK`). |
-| **Halaman Login Admin** | [www.equora.web.id/admin/login](https://www.equora.web.id/admin/login) | Form autentikasi admin. **Token Evaluasi:** `yJup-kHjZnqEqqLf2VXl_ciiGWTi0e8BT2XtyVXPdKQ` |
-| **Dashboard Admin Terlindungi** | [www.equora.web.id/admin](https://www.equora.web.id/admin) | Dashboard tata kelola data (terproteksi, dialihkan ke login jika belum ada sesi). |
-
-> 🔑 **Kredensial Pengujian Administrator (Khusus Evaluasi Dewan Juri):**
-> - **URL Halaman Login:** [https://www.equora.web.id/admin/login](https://www.equora.web.id/admin/login) *(Mirror: [https://equora-tau.vercel.app/admin/login](https://equora-tau.vercel.app/admin/login))*
-> - **Admin Token Evaluasi:** `yJup-kHjZnqEqqLf2VXl_ciiGWTi0e8BT2XtyVXPdKQ`
-> 
-> *Dewan juri dapat menggunakan token di atas untuk menguji alur otentikasi admin, validasi checksum data, dan fitur audit rilis dataset.*
-
----
-
-### Langkah Pengujian Mandiri oleh Juri (Step-by-Step Walkthrough)
-
-Dewan juri dapat memverifikasi arsitektur keamanan dan keandalan sistem melalui skenario pengujian terstruktur berikut:
-
-#### 1. Uji Proteksi Rute Admin (Route Guard & Fail-Closed)
-1. Buka jendela peramban baru dalam mode penyamaran (**Incognito / Private Window**).
-2. Akses langsung tautan dashboard admin: [www.equora.web.id/admin](https://www.equora.web.id/admin).
-3. **Ekspektasi Hasil**: 
-   - Sistem **menolak akses** ke halaman admin dan secara otomatis mengembalikan status `303 See Other` yang mengarahkan peramban ke [www.equora.web.id/admin/login](https://www.equora.web.id/admin/login).
-   - Middleware `hooks.server.ts` menghentikan pemrosesan rute sebelum komponen halaman mana pun dirender di sisi server jika cookie sesi `equora_admin_session` tidak ditemukan.
-   - Header HTTP respon memuat `Cache-Control: no-store` untuk mencegah browser menyimpan cache tampilan dashboard berhak akses tinggi.
-
-#### 2. Uji Autentikasi Admin (Negative & Positive Testing)
-1. **Pengujian Negatif (Token Salah)**:
-   - Pada halaman [www.equora.web.id/admin/login](https://www.equora.web.id/admin/login), masukkan sembarang token acak (misal: `token-uji-coba-salah-123`).
-   - Tekan tombol **Masuk**.
-   - **Ekspektasi**: Sistem menolak login dengan pesan error otentikasi tanpa membocorkan struktur kredensial internal server.
-2. **Pengujian Positif (Token Valid Evaluasi Juri)**:
-   - Masukkan token demonstrasi admin khusus evaluasi juri:
-     ```text
-     yJup-kHjZnqEqqLf2VXl_ciiGWTi0e8BT2XtyVXPdKQ
-     ```
-   - Tekan tombol **Masuk**.
-   - **Ekspektasi**:
-     - Backend memvalidasi token memakai perbandingan waktu konstan (`secrets.compare_digest`) guna menangkal serangan kebocoran waktu (*timing attack*).
-     - Server menerbitkan token sesi bertandatangan HMAC-SHA256 (`<expires>.<nonce>.<hmac>`) berformat cookie `equora_admin_session`.
-     - Cookie dikonfigurasi dengan atribut: `httpOnly: true` (kebal pencurian XSS), `sameSite: 'strict'` (pencegahan CSRF), `secure: true` (hanya HTTPS), dan `maxAge: 3600` (kedaluwarsa otomatis dalam 1 jam).
-     - Token rahasia master (`ADMIN_TOKEN`) tidak pernah terekspos ke klien ataupun disimpan di `localStorage`.
-     - Pengguna secara otomatis dialihkan ke [www.equora.web.id/admin](https://www.equora.web.id/admin).
-
-#### 3. Eksplorasi Tata Kelola Data pada Dashboard Admin
-Setelah login berhasil, juri dapat memeriksa fitur audit integritas data:
-- **Kartu KPI Sistem**: Menampilkan status rilis aktif `kemendikdasmen-2025-v1`, cakupan 38 provinsi BPS, 10 indikator fasilitas pendidikan terdaftar, dan 684 observasi data.
-- **Indikator Keamanan Sistem**: Memvalidasi status *Fail-Closed Route Protection*, *PostgreSQL Connected*, *Polars ETL v2 Engine*, dan *SHA-256 Audit*.
-- **Tab Sinkronisasi & Impor Data**: Menampilkan tabel audit berkas sumber data Kemendikdasmen. Tombol sinkronisasi memungkinkan audit *checksum* SHA-256 dan ingest data observasi ke PostgreSQL secara terkontrol.
-- **Tab Katalog Indikator**: Menampilkan daftar indikator terstandarisasi (sanitasi, air minum, listrik, internet, komputer, dll.) beserta kode, skala, dan file sumbernya.
-- **Tab Tata Kelola & Validasi**: Memuat aturan integritas data, validasi sel workbook, dan hierarki kode wilayah BPS.
-
-#### 4. Uji Pemutusan Sesi (Logout & Invalidation)
-1. Tekan tombol **Keluar** pada pojok kanan atas dashboard admin.
-2. **Ekspektasi**:
-   - Handler `POST /admin/logout` memverifikasi kesesuaian header `Origin` (perlindungan CSRF), menghapus cookie sesi `equora_admin_session`, lalu mengarahkan kembali ke `/admin/login`.
-   - Tekan tombol **Back** pada peramban: Halaman dashboard tidak dapat dibuka kembali karena sesi telah hangus dan respon dilindungi `Cache-Control: no-store`.
-
-#### 5. Uji Alur Fitur Publik & Simulasi (Tanpa Login)
-Juri dapat menguji seluruh kapabilitas publik tanpa autentikasi:
-- **Pendidikan di Daerah Saya (`/daerah`)**: Pilih provinsi untuk melihat profil fasilitas, posisi terhadap median nasional, dan jejak sumber data.
-- **Explorer GIS (`/explore`)**: Eksplorasi peta choropleth interaktif MapLibre GL, tabel data 38 provinsi, filter wilayah, dan unduh dataset format CSV.
-- **Studio Simulasi & Peta Urgensi (`/studio`)**: Sesuaikan bobot indikator prioritas (MCDA), tetapkan batasan anggaran & kapasitas paket, jalankan solver optimasi (OR-Tools CP-SAT), serta amati visualisasi **Peta GIS Tingkat Urgensi & Sebaran Alokasi**.
-- **Komparasi & Kebijakan (`/compare`)**: Bandingkan dua skenario alokasi yang tersimpan, analisis rasio kesenjangan antarprovinsi, dan unduh dokumen **Memo Kebijakan PDF** resmi siap cetak.
+| **Aplikasi** | [www.equora.web.id](https://www.equora.web.id) | Antarmuka utama (Vercel Edge Network). |
+| **Mirror** | [equora-tau.vercel.app](https://equora-tau.vercel.app) | URL deployment sekunder Vercel. |
+| **Dokumentasi API** | [Swagger UI](https://equora-api.bravecliff-18f241ae.japaneast.azurecontainerapps.io/docs) | Dokumentasi OpenAPI interaktif backend FastAPI di Azure Container Apps. |
+| **Health check** | [/api/v1/health/ready](https://www.equora.web.id/api/v1/health/ready) | Status koneksi backend dan PostgreSQL. |
 
 ## Fitur
 
@@ -154,51 +89,48 @@ Peta situs lengkap, alur pengguna per peran, dan inventaris wireframe tersedia d
 
 Equora mengadopsi prinsip *defense-in-depth* dan arsitektur *two-tier security* yang memisahkan otentikasi sesi di lapisan peramban/edge (SvelteKit server-side) dari otorisasi transaksi data pada lapisan backend data (FastAPI + PostgreSQL).
 
-> 🧪 **Uji Langsung Arsitektur Keamanan (Khusus Dewan Juri):**
-> Alur sequence diagram di bawah ini dapat diuji langsung pada production memakai token evaluasi: `yJup-kHjZnqEqqLf2VXl_ciiGWTi0e8BT2XtyVXPdKQ` melalui [www.equora.web.id/admin/login](https://www.equora.web.id/admin/login).
-
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Judge as Juri / Admin (Browser)
+    actor Admin as Admin (Browser)
     participant Svelte as SvelteKit Server (Vercel)
     participant FastAPI as FastAPI Backend (Azure)
     participant DB as PostgreSQL Database
 
-    Note over Judge,Svelte: 1. Proteksi Rute Sisi Server (hooks.server.ts)
-    Judge->>Svelte: Akses GET /admin
+    Note over Admin,Svelte: 1. Proteksi Rute Sisi Server (hooks.server.ts)
+    Admin->>Svelte: Akses GET /admin
     Svelte->>Svelte: hooks.server.ts cek cookie equora_admin_session
     alt Cookie Tidak Ditemukan / Tidak Sah
-        Svelte-->>Judge: HTTP 303 Redirect ke /admin/login (Cache-Control: no-store)
+        Svelte-->>Admin: HTTP 303 Redirect ke /admin/login (Cache-Control: no-store)
     end
 
-    Note over Judge,FastAPI: 2. Pertukaran Kredensial & Pembuatan Sesi
-    Judge->>Svelte: Form POST /admin/login (token)
+    Note over Admin,FastAPI: 2. Pertukaran Kredensial & Pembuatan Sesi
+    Admin->>Svelte: Form POST /admin/login (token)
     Svelte->>FastAPI: POST /api/v1/admin/session (Bearer ADMIN_TOKEN)
     FastAPI->>FastAPI: secrets.compare_digest(input_token, ADMIN_TOKEN)
     alt Token Valid
         FastAPI-->>Svelte: HTTP 200 OK { session_token, expires_in: 3600 }
-        Svelte-->>Judge: Set-Cookie: equora_admin_session (HttpOnly, SameSite=Strict, Secure)
-        Svelte-->>Judge: HTTP 303 Redirect ke /admin
+        Svelte-->>Admin: Set-Cookie: equora_admin_session (HttpOnly, SameSite=Strict, Secure)
+        Svelte-->>Admin: HTTP 303 Redirect ke /admin
     else Token Salah
         FastAPI-->>Svelte: HTTP 401 Unauthorized
-        Svelte-->>Judge: HTTP 400 Bad Request { error: "Token admin tidak valid." }
+        Svelte-->>Admin: HTTP 400 Bad Request { error: "Token admin tidak valid." }
     end
 
-    Note over Judge,DB: 3. Akses Dashboard & Audit Tata Kelola Data
-    Judge->>Svelte: Akses GET /admin (membawa cookie equora_admin_session)
+    Note over Admin,DB: 3. Akses Dashboard & Audit Tata Kelola Data
+    Admin->>Svelte: Akses GET /admin (membawa cookie equora_admin_session)
     Svelte->>FastAPI: GET /api/v1/admin/session (Forward cookie / token)
     FastAPI->>FastAPI: Verifikasi tanda tangan HMAC & waktu kedaluwarsa
     FastAPI->>DB: Query metadata rilis aktif, audit berkas, & observasi
     DB-->>FastAPI: Data rilis kemendikdasmen-2025-v1
     FastAPI-->>Svelte: HTTP 200 OK { authenticated: true, active_release }
-    Svelte-->>Judge: Render Halaman Dashboard Admin
+    Svelte-->>Admin: Render Halaman Dashboard Admin
 
-    Note over Judge,Svelte: 4. Pemutusan Sesi Terverifikasi (Logout)
-    Judge->>Svelte: Klik Keluar (POST /admin/logout)
+    Note over Admin,Svelte: 4. Pemutusan Sesi Terverifikasi (Logout)
+    Admin->>Svelte: Klik Keluar (POST /admin/logout)
     Svelte->>Svelte: Validasi Origin header (Anti-CSRF)
-    Svelte-->>Judge: Set-Cookie: equora_admin_session=deleted (Max-Age=0)
-    Svelte-->>Judge: HTTP 303 Redirect ke /admin/login
+    Svelte-->>Admin: Set-Cookie: equora_admin_session=deleted (Max-Age=0)
+    Svelte-->>Admin: HTTP 303 Redirect ke /admin/login
 ```
 
 ### Lima Pilar Keamanan Modul Admin
@@ -226,7 +158,7 @@ Repositori Equora mengimplementasikan otomatisasi penuh melalui GitHub Actions u
 | --- | --- | --- |
 | **Stack Validation (`stack.yml`)** | Push & PR ke branch utama | **Quality gate lengkap sebelum integrasi kode:**<br>• Backend: Ruff lint & format check, pytest coverage dengan PostgreSQL 17 aktif, OpenAPI diff check, dan audit dependensi `uv.lock`.<br>• Frontend: SvelteKit typecheck (`svelte-check`), Vitest unit coverage, keselarasan kontrak API (`pnpm check:api`), [REDACTED] build, dan Playwright E2E browser tests.<br>• Compose: Validasi integritas berkas deployment `compose.[REDACTED].yaml`. |
 | **Publish & Deploy (`publish-backend-image.yml`)** | Push ke `main` (perubahan path `backend/**`) | **Continuous Delivery ke Cloud Production:**<br>• Membangun multi-stage Docker image berbasis Python 3.14.<br>• Mempublikasikan image ke Docker Hub (`mrizal23/equora-backend:latest` dan tag SHA commit).<br>• Login ke Azure CLI via Service Principal terenkripsi.<br>• Memperbarui image kontainer pada Azure Container Apps (`equora-api` di Resource Group `rg-group`).<br>• Menjalankan loop verifikasi endpoint readiness (`/api/v1/health/ready`) hingga berstatus `200 OK`. |
-| **Keep-Alive Monitor (`keep-alive.yml`)** | Cron terjadwal tiap 10 menit | **Pencegahan Cold-Start & Jaminan Uptime Juri:**<br>• Melakukan ping otomatis ke endpoint readiness `/api/v1/health/ready`.<br>• Menjaga kontainer Azure tetap aktif (*warm state*) sehingga tim juri tidak mengalami latensi cold-start saat pengujian live. |
+| **Keep-Alive Monitor (`keep-alive.yml`)** | Cron terjadwal tiap 10 menit | **Pencegahan Cold-Start:**<br>• Melakukan ping otomatis ke endpoint readiness `/api/v1/health/ready`.<br>• Menjaga kontainer Azure tetap aktif (*warm state*) sehingga pengguna tidak mengalami latensi cold-start. |
 
 ## Variabel Lingkungan (Environment)
 
@@ -236,7 +168,7 @@ Aplikasi memisahkan konfigurasi sensitif ke dalam variabel lingkungan:
 
 | Variabel | Tipe / Contoh | Peran Keamanan & Fungsional |
 | --- | --- | --- |
-| `ADMIN_TOKEN` | String rahasia (Token Evaluasi Juri: `yJup-kHjZnqEqqLf2VXl_ciiGWTi0e8BT2XtyVXPdKQ`) | Token otorisasi master untuk login admin dan trigger pipeline ETL data. |
+| `ADMIN_TOKEN` | String rahasia | Token otorisasi master untuk login admin dan trigger pipeline ETL data. |
 | `DATABASE_URL` | `postgresql+psycopg://...` | Connection string runtime PostgreSQL (menggunakan *connection pooler* di produksi). |
 | `DATABASE_URL_UNPOOLED` | `postgresql+psycopg://...` | Connection string PostgreSQL langsung tanpa pooler (khusus untuk migrasi Alembic). |
 | `CORS_ORIGINS` | `["https://www.equora.web.id","https://equora-tau.vercel.app"]` | Whitelist origin frontend yang diizinkan melakukan request lintas-domain. |
@@ -252,7 +184,7 @@ Aplikasi memisahkan konfigurasi sensitif ke dalam variabel lingkungan:
 
 ## Progress saat ini
 
-Karya sementara yang telah diimplementasikan per tahap First Draft Submission:
+Fitur yang telah diimplementasikan:
 
 - [x] **Landing page (`/`)** — antarmuka responsif, narasi masalah, dan alur eksplorasi awal.
 - [x] **Pendidikan di Daerah Saya (`/daerah`)** — profil fasilitas per provinsi, benchmark median pada cakupan sepadan, jenjang sekolah, dan komparasi antardaerah.
