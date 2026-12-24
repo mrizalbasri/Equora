@@ -12,7 +12,7 @@ The existing landing artwork `../landing/school-editorial.webp` supplied the sty
 | `learning-corner.webp` | Unused; retained as a source asset after public authentication was removed | School learning-corner illustration available for future editorial use. |
 | `school-facilities.webp` | `/methodology`, source-data section, before the snapshot note | Relate the indicator discussion to illustrative school facilities. Complete aspect ratio, maximum width 760px, lazy loaded. |
 
-PNG originals are retained alongside the WebP delivery files. About and Methodology use the assets listed above; the learning-corner asset is currently unused. About renders its artwork at up to 970px. Methodology uses a visible caption to distinguish artwork from documentation of real schools.
+Only the WebP delivery files are kept here; the PNG originals remain available in Git history. About and Methodology use the assets listed above; the learning-corner asset is currently unused. About renders its artwork at up to 970px. Methodology uses a visible caption to distinguish artwork from documentation of real schools.
 
 Suggested alt text for the About illustration: “Ilustrasi tiga pendidik mendiskusikan kebutuhan fasilitas sekolah di perpustakaan.” The learning corner is decorative next to sufficient introductory text and should use an empty alt attribute.
 

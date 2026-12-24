@@ -55,6 +55,16 @@ Seluruh fitur publik dapat dicoba tanpa login.
 | **Dokumentasi API** | [Swagger UI](https://equora-api.bravecliff-18f241ae.japaneast.azurecontainerapps.io/docs) | Dokumentasi OpenAPI interaktif backend FastAPI di Azure Container Apps. |
 | **Health check** | [/api/v1/health/ready](https://www.equora.web.id/api/v1/health/ready) | Status koneksi backend dan PostgreSQL. |
 
+### Tampilan aplikasi
+
+**Explorer: peta sebaran indikator per provinsi**
+
+![Peta sebaran indikator sanitasi dasar per provinsi di Explorer](.github/images/explorer.jpg)
+
+| Studio simulasi | Hasil simulasi |
+| --- | --- |
+| ![Pengaturan anggaran dan bobot prioritas di Studio simulasi](.github/images/studio.jpg) | ![Ringkasan hasil alokasi anggaran](.github/images/hasil-simulasi.jpg) |
+
 ## Fitur
 
 Alur aplikasi: **jelajahi kondisi daerah → coba skenario prioritas → baca temuan dan bandingkan skenario**.

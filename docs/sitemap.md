@@ -1,6 +1,6 @@
 # Peta Situs, Alur Peran, dan Wireframe
 
-Dokumen ini menjawab aspek **Kejelasan Struktur (Sitemap & Wireframe)** dan **Validasi Alur Pengguna (User Flow)** pada evaluasi FDS Web In Action (WIA) 2026.
+Dokumen ini merangkum struktur halaman, alur pengguna per peran, dan wireframe Equora.
 
 Semua rute di bawah sudah diimplementasikan di `frontend/src/routes`. Rute yang membutuhkan data memerlukan backend aktif (`API_BASE_URL`).
 

@@ -4,6 +4,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import { api, labels, type Source } from '$lib/api/workspace';
   let sources = $state<Source[]>([]);
+  let published = $state(false);
   let error = $state('');
   let loaded = $state(false);
   let query = $state('');
@@ -17,7 +18,9 @@
   );
   onMount(async () => {
     try {
-      sources = (await api<{ items: Source[] }>('datasets')).items;
+      const catalog = await api<{ status: string; items: Source[] }>('datasets');
+      sources = catalog.items;
+      published = catalog.status === 'published';
     } catch (e) {
       error = (e as Error).message;
     } finally {
@@ -29,7 +32,7 @@
 <svelte:head><title>Katalog dataset · Equora</title><meta name="description" content="Telusuri katalog indikator fasilitas pendidikan beserta definisi, satuan, periode, checksum SHA-256, dan catatan kualitas data." /></svelte:head>
 <WorkspaceShell
   title="Katalog dataset"
-  subtitle="Sepuluh indikator dari berkas pendidikan yang Anda sediakan, dengan definisi, skala, hash, dan pemeriksaan kualitas."
+  subtitle="Sepuluh indikator dari berkas pendidikan Kemendikdasmen, dengan definisi, skala, hash, dan pemeriksaan kualitas."
 >
   {#if error}
     <div role="alert" class="work-error">
@@ -67,7 +70,7 @@
 
   <div class="work-table">
     <table>
-      <caption>Dataset lokal · Tahun ajaran 2025/2026</caption>
+      <caption>Dataset · Tahun ajaran 2025/2026</caption>
       <thead>
         <tr>
           <th>Indikator</th>
@@ -94,7 +97,9 @@
               <span class="work-muted">38 provinsi · 6 jenjang · Total</span>
             </td>
             <td>
-              <span class="eq-badge eq-badge-warning">Review lokal</span>
+              <span class={['eq-badge', published ? 'eq-badge-success' : 'eq-badge-warning']}>
+                {published ? 'Dipublikasikan' : 'Review lokal'}
+              </span>
             </td>
           </tr>
         {/each}

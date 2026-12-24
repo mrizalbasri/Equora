@@ -157,7 +157,7 @@
         </div>
         <div class="status-text">
           <span class="status-title">{roleBadge}</span>
-          <span class="status-desc">Review Data 2025/2026</span>
+          <span class="status-desc">Data 2025/2026</span>
         </div>
       </div>
       <div class="footer-links">
@@ -196,7 +196,7 @@
         </p>
       </div>
       <div class="topbar-right">
-        <span class="local-mode">{roleBadge} · Workspace lokal</span>
+        <span class="local-mode">{roleBadge} · Workspace bersama</span>
         <a
           href="/methodology"
           class="help-link"
@@ -214,7 +214,6 @@
           <h1>{title}</h1>
           <p class="workspace-subtitle">{subtitle}</p>
         </div>
-        <span class="review-badge">Review lokal</span>
       </header>
 
       <details class="workspace-context">
@@ -224,8 +223,8 @@
           <span class="context-more">Tentang data</span>
         </summary>
         <p>
-          Data tahun ajaran 2025/2026 berstatus review lokal. Lisensi
-          redistribusi dan tanggal unduh pengguna belum diverifikasi. Data
+          Data tahun ajaran 2025/2026. Lisensi redistribusi
+          dan tanggal unduh pengguna belum diverifikasi. Data
           merangkum provinsi, bukan setiap sekolah. Biaya simulasi adalah asumsi
           pengguna; hasil bukan keputusan anggaran resmi.
         </p>
@@ -658,16 +657,6 @@
     color: var(--eq-text-secondary);
     max-width: 720px;
   }
-  .review-badge {
-    flex-shrink: 0;
-    font-size: 11px;
-    padding: 5px 10px;
-    background: var(--eq-warning-tint);
-    color: var(--eq-warning);
-    border: 1px solid var(--eq-warning-border);
-    border-radius: 6px;
-    margin-top: 24px;
-  }
   .workspace-context {
     border: 1px solid var(--eq-border);
     border-radius: 8px;
@@ -853,11 +842,6 @@
     }
     .workspace-heading h1 {
       font-size: 25px;
-    }
-    .review-badge {
-      margin-top: 22px;
-      font-size: 10px;
-      padding: 4px 7px;
     }
     .workspace-subtitle {
       font-size: 13px;

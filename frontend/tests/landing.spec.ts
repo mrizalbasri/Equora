@@ -63,7 +63,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(firstSummary.locator('..')).toHaveAttribute('open', '');
     await page.locator('#sumber').scrollIntoViewIfNeeded();
     await expect(page.locator('#sumber a[href^="https://data.kemendikdasmen.go.id/"]')).toHaveCount(4);
-    await expect(page.getByText('Data lokal berstatus review.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Seluruh berkas diverifikasi dengan checksum SHA-256', { exact: false })).toBeVisible();
     await expect(page.getByText('Simulasi berbasis data dan asumsi. Bukan keputusan anggaran resmi.')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`landing-${width}.png`), fullPage: true });

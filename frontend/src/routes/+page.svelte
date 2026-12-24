@@ -349,7 +349,7 @@
           <span class="publisher">Kemendikdasmen</span>
         </a>
       {/each}
-      <p class="source-note">Data lokal berstatus review. Seluruh berkas diverifikasi dengan checksum SHA-256 dan pelacakan sel sumber; periode rilis serta ketentuan lisensi dapat diperiksa langsung pada halaman penerbit Kemendikdasmen.</p>
+      <p class="source-note">Seluruh berkas diverifikasi dengan checksum SHA-256 dan pelacakan sel sumber; periode rilis serta ketentuan lisensi dapat diperiksa langsung pada halaman penerbit Kemendikdasmen.</p>
     </div>
   </section>
 
